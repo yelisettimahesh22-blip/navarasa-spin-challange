@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Navarasa Spin Challenge 🎭</title>
+
+  <!-- Google Fonts: Cinzel Decorative for the festive title, Poppins for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Canvas-confetti CDN for the celebratory cannon after each spin -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+  <!-- ░░ LAYER 1 — animated gradient background ░░ -->
+  <div class="bg-layer"></div>
+
+  <!-- ░░ LAYER 2 — floating festival particles (drawn by JS on this canvas) ░░ -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- ░░ MAIN CONTENT ░░ -->
+  <div class="page">
+
+    <!-- ══ HEADER ══ -->
+    <header class="site-header">
+      <div class="header-ornament">✦ ॐ ✦</div>
+      <h1 class="glow-title">🎭 Navarasa Spin Challenge!</h1>
+      <p class="tagline">Spin &bull; Watch &bull; Act &bull; Feel</p>
+      <div class="header-ornament">✦ ॐ ✦</div>
+    </header>
+
+    <!-- ══ STEP TRACKER ══ -->
+    <ol class="steps" id="steps">
+      <li id="s1" class="step active">Spin<br/><strong>Video Wheel</strong></li>
+      <li id="s2" class="step">Watch<br/><strong>the Clip</strong></li>
+      <li id="s3" class="step">Spin<br/><strong>Navarasa Wheel</strong></li>
+      <li id="s4" class="step">🎭 <strong>Act!</strong></li>
+    </ol>
+
+    <!-- ══ WHEELS ══ -->
+    <section class="wheels-row">
+
+      <!-- ── Wheel 1 : Video Wheel ── -->
+      <div class="wheel-card" id="card-video">
+        <h2 class="wheel-title">🎬 Video Wheel</h2>
+        <div class="wheel-wrap">
+          <div class="pin"></div>
+          <canvas id="cv-video" width="340" height="340"></canvas>
+          <div class="hub">▶</div>
+        </div>
+        <button class="btn-spin" id="btn-video">🎰 Spin!</button>
+        <p class="wheel-msg" id="msg-video">Spin to pick your video!</p>
+      </div>
+
+      <!-- ── Divider ── -->
+      <div class="vs">VS</div>
+
+      <!-- ── Wheel 2 : Navarasa Wheel ── -->
+      <div class="wheel-card" id="card-rasa">
+        <h2 class="wheel-title">🎭 Navarasa Wheel</h2>
+        <div class="wheel-wrap">
+          <div class="pin"></div>
+          <canvas id="cv-rasa" width="340" height="340"></canvas>
+          <div class="hub">🎭</div>
+        </div>
+        <button class="btn-spin" id="btn-rasa" disabled>🎰 Spin!</button>
+        <p class="wheel-msg" id="msg-rasa">Watch the clip first!</p>
+      </div>
+
+    </section>
+
+    <!-- ══ VIDEO PLAYER ══ -->
+    <section id="video-section" class="panel hidden">
+      <div class="panel-inner">
+        <h3 class="panel-title">🎬 Now Playing: <span id="vid-label">—</span></h3>
+        <p class="panel-hint">Watch carefully — then spin for your Navarasa!</p>
+        <div class="vid-wrap">
+          <!--
+            ╔══════════════════════════════════════════════════════╗
+            ║  LOCAL VIDEO CONFIGURATION                           ║
+            ║  ─────────────────────────────────────────────────   ║
+            ║  Put your video files inside a folder called "vid"   ║
+            ║  next to index.html:                                 ║
+            ║                                                      ║
+            ║    /vid/1.mp4   (or 1.mov / 1.mkv / 1.webm …)       ║
+            ║    /vid/2.mp4                                        ║
+            ║    …                                                 ║
+            ║    /vid/7.mp4                                        ║
+            ║                                                      ║
+            ║  To change the extension, edit VIDEO_EXT in          ║
+            ║  script.js (clearly marked near the top).            ║
+            ╚══════════════════════════════════════════════════════╝
+          -->
+          <video id="player" controls playsinline>
+            <source id="player-src" src="" type="video/mp4" />
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ NAVARASA RESULT BANNER ══ -->
+    <section id="rasa-section" class="panel hidden">
+      <div class="rasa-card" id="rasa-card">
+        <div class="rasa-ornament">🔱 ॐ 🔱</div>
+        <p class="rasa-label">Your Navarasa is:</p>
+        <h2 class="rasa-name" id="rasa-name">—</h2>
+        <p class="rasa-meaning" id="rasa-meaning">—</p>
+        <p class="rasa-cta">Time to ACT! 🎭✨</p>
+        <div class="rasa-ornament">🌸 🪷 🌸</div>
+      </div>
+    </section>
+
+    <!-- ══ RESET ══ -->
+    <div class="reset-row">
+      <button class="btn-reset" id="btn-reset">🔄 Reset Game</button>
+    </div>
+
+  </div><!-- /page -->
+
+  <script src="script.js"></script>
+</body>
+</html>
